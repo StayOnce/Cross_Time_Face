@@ -1,0 +1,5 @@
+# 忽略整个 dataset 文件夹
+dataset/
+
+# 忽略所有 .pth 结尾的文件
+*.pth

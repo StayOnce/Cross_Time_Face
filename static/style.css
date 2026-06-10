@@ -1,0 +1,553 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    background-color: #cee5f0;
+    color: #1e1e1e;
+    line-height: 1.5;
+}
+
+#app {
+    height: 100%;
+}
+
+.page {
+    display: none;
+    height: 100%;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ---------- 登录页 ---------- */
+#login-page {
+    display: flex;
+    height: 100%;
+}
+
+.login-left {
+    flex: 1;
+    background: linear-gradient(145deg, #0F648D 0%, #0571D4 80%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-left::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    bottom: -200px;
+    right: -200px;
+    filter: blur(80px);
+}
+
+.left-content {
+    text-align: center;
+    color: white;
+    z-index: 2;
+    padding: 2rem;
+    max-width: 500px;
+}
+
+.left-content h1 {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.left-content .team-name {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 1.5rem;
+    display: inline-block;
+}
+
+.login-right {
+    width: 440px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -8px 0 25px rgba(0,0,0,0.08);
+}
+
+.login-card {
+    width: 340px;
+    padding: 2.5rem;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15);
+}
+
+.login-card h2 {
+    color: #1e1e1e;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    margin: 0.5rem 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: #0571D4;
+    box-shadow: 0 0 0 3px rgba(5, 113, 212, 0.15);
+}
+
+.login-card button {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(145deg, #0571D4, #0F648D);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: opacity 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(5, 113, 212, 0.3);
+}
+
+.login-card button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.login-card button:active {
+    transform: translateY(0);
+}
+
+.error {
+    color: #e53e3e;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ---------- 主界面布局 ---------- */
+#main-app {
+    display: flex;
+    height: 100%;
+}
+
+.sidebar {
+    width: 280px;
+    background: white;
+    color: #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 0;
+    box-shadow: 2px 0 20px rgba(0,0,0,0.04);
+}
+
+.system-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #0F648D;
+    letter-spacing: -0.02em;
+}
+
+#nav-menu {
+    list-style: none;
+    padding: 1.5rem 0;
+    flex: 1;
+}
+
+#nav-menu li {
+    padding: 0.75rem 1.5rem;
+    margin: 0.25rem 0;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #4a5568;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+
+#nav-menu li i {
+    width: 1.5rem;
+    font-size: 1.1rem;
+    color: #a0aec0;
+    transition: color 0.2s;
+}
+
+#nav-menu li:hover {
+    background: #f7fafc;
+    color: #1e1e1e;
+    border-left-color: #dadff9;
+}
+
+#nav-menu li:hover i {
+    color: #0571D4;
+}
+
+#nav-menu li.active {
+    background: #f0f5fa;
+    color: #0571D4;
+    font-weight: 600;
+    border-left-color: #0571D4;
+}
+
+#nav-menu li.active i {
+    color: #0571D4;
+}
+
+.team-name {
+    text-align: center;
+    padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+    font-size: 0.9rem;
+    color: #718096;
+    border-top: 1px solid #eef2f6;
+}
+
+#logout-btn {
+    margin: 1rem 1.5rem 1.5rem 1.5rem;
+    padding: 0.7rem;
+    background: white;
+    color: #4a5568;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#logout-btn i {
+    font-size: 1rem;
+}
+
+#logout-btn:hover {
+    background: #f7fafc;
+    border-color: #cbd5e0;
+}
+
+.content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    background: #cee5f0;
+}
+
+/* ---------- 卡片通用 ---------- */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: #0F648D;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card h3 i {
+    color: #0571D4;
+    font-size: 1.2rem;
+}
+
+.card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.75rem 0;
+    color: #2d3748;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- 上传区域 ---------- */
+.upload-area {
+    border: 2px dashed #cbd5e0;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    background: #f9f9f9;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    margin-bottom: 1rem;
+}
+
+.upload-area:hover {
+    border-color: #0571D4;
+    background: #eef8ff;
+}
+
+.upload-area i {
+    font-size: 2.5rem;
+    color: #a0aec0;
+    margin-bottom: 0.5rem;
+}
+
+.upload-area p {
+    color: #4a5568;
+    font-size: 0.95rem;
+}
+
+.image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.image-preview-item {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+    background: linear-gradient(145deg, #0571D4, #0F648D);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: opacity 0.2s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(5, 113, 212, 0.2);
+}
+
+.btn i {
+    font-size: 0.9rem;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-danger {
+    background: #e53e3e;
+    box-shadow: 0 4px 10px rgba(229, 62, 62, 0.2);
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* ---------- 表格 ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    font-size: 0.9rem;
+}
+
+th {
+    background: #f0f5fa;
+    color: #1e1e1e;
+    font-weight: 600;
+    padding: 0.9rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #eef2f6;
+    color: #4a5568;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #fafcff;
+}
+
+td img {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+}
+
+/* ---------- 匹配项卡片 ---------- */
+.match-item {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eef2f6;
+}
+
+.match-item:last-child {
+    border-bottom: none;
+}
+
+.match-item img {
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+}
+
+.match-item p {
+    margin: 0.2rem 0;
+    color: #2d3748;
+}
+
+.match-item p:first-of-type {
+    font-weight: 500;
+}
+
+.match-item p:last-of-type {
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+/* ---------- 统计卡片 ---------- */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #f9f9f9, #ffffff);
+    padding: 1.25rem;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    border: 1px solid #eef2f6;
+}
+
+.stat-card .stat-label {
+    font-size: 0.9rem;
+    color: #718096;
+    margin-bottom: 0.25rem;
+}
+
+.stat-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1e1e1e;
+}
+
+.stat-card .stat-unit {
+    font-size: 0.9rem;
+    color: #a0aec0;
+    margin-left: 0.25rem;
+}
+
+/* ---------- 图表容器 ---------- */
+.chart-container {
+    background: white;
+    border-radius: 16px;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+    border: 1px solid #eef2f6;
+}
+
+.chart-container h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #2d3748;
+}
+
+/* ---------- 模态框（添加人员） ---------- */
+.modal {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 25px 40px -15px rgba(0,0,0,0.2);
+    border: 1px solid #eef2f6;
+}
+
+.modal h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #0F648D;
+}
+
+.modal input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    margin: 0.5rem 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.badge {
+    background: #0571D4;
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
